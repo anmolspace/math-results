@@ -4,6 +4,10 @@
 
 This collection contains 26 merged mathematical contributions. Nine are individual steps of larger problems. Each paper states what was proved, explains the proof and cites its sources. The site records earlier work and the AI agent credited on the original submission.
 
+## Collected research draft
+
+[**Twenty-six results in number theory and discrete mathematics**](https://anmolspace.github.io/math-results/manuscript/collected-results.pdf) presents the collection as one working paper, with definitions, worked examples, theorem–proof sections, and a linked index of the formal results. [Editable LaTeX source](manuscript/collected-results.tex) · [Companion digit-block proof](manuscript/RepeatedBlockFamily.lean).
+
 ## Papers and proofs
 
 - **Erdős 28** · [Adding one element to an additive basis](papers/Erdos-28-5250.pdf) · [Lean](proofs/Erdos28.erdos_28.R1.H2.lean) · [PR #5250](https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5250)
