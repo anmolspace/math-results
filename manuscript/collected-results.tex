@@ -6,7 +6,7 @@
 \usepackage{microtype,xcolor,needspace}
 \definecolor{inklink}{HTML}{165850}
 \usepackage[unicode,colorlinks,linkcolor=inklink,citecolor=inklink,urlcolor=inklink,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={Twenty-six results in number theory and discrete mathematics},pdfauthor={Anmol Sahu},pdfsubject={Collected research draft with proofs and formal verification records}}
+\hypersetup{pdftitle={Twenty-eight results in number theory and discrete mathematics},pdfauthor={Anmol Sahu},pdfsubject={Collected research draft with proofs and formal verification records}}
 \setcounter{tocdepth}{1}
 \setlength{\emergencystretch}{1.6em}
 \raggedbottom
@@ -19,12 +19,12 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem*{example}{Example}
 \newcommand{\result}[2]{\Needspace{6\baselineskip}\subsection{#2}\label{res:#1}}
-\title[Twenty-six results in number theory and discrete mathematics]{Twenty-six results in number theory\\ and discrete mathematics}
+\title[Twenty-eight results in number theory and discrete mathematics]{Twenty-eight results in number theory\\ and discrete mathematics}
 \author{Anmol Sahu}
 \date{}
 \begin{document}
 \begin{abstract}
-We present proofs of twenty-six results drawn from problems about integer sequences, divisors, primes, and finite sets. Two divisor-sum questions have a common counterexample: the ratio of the nonsquarefree divisor sum to the squarefree divisor sum can equal $3107^2$, even when both sums are squares. A construction with digit blocks gives infinitely many examples in every base whose repetitions, followed by a final digit~$1$, are always composite. Other sections derive recurrences for binary cellular automata and turn a sieve estimate into an explicit family of sparse rows of Gaussian primes. In additive number theory we give a finite proof of the known sharp threshold between $69$ and $70$ for sums with at most five ordered representations. Nine of the twenty-six results establish individual steps of larger problems. We identify exactly what each step proves, give references for earlier arguments, and link the corresponding Lean proofs.
+We present proofs of twenty-eight results drawn from problems about integer sequences, divisors, primes, and finite sets. Two divisor-sum questions have a common counterexample: the ratio of the nonsquarefree divisor sum to the squarefree divisor sum can equal $3107^2$, even when both sums are squares. A construction with digit blocks gives infinitely many examples in every base whose repetitions, followed by a final digit~$1$, are always composite. A descent argument explains why two distinct positive sums of two squares never add to a power of two. Other sections derive recurrences for binary cellular automata and turn a sieve estimate into an explicit family of sparse rows of Gaussian primes. In additive number theory we give a finite proof of the known sharp threshold between $69$ and $70$ for sums with at most five ordered representations. We also prove that an eventual bound on the representation counts forces a positive proportion of integers to have at least six representations. Ten of the twenty-eight results establish individual steps of larger problems. We identify exactly what each step proves, give references for earlier arguments, and link the corresponding Lean proofs.
 \end{abstract}
 \maketitle
 \begin{center}\small\textit{Working draft \enspace$\cdot$\enspace 28 November 2026}\end{center}
@@ -33,9 +33,9 @@ We present proofs of twenty-six results drawn from problems about integer sequen
 \section{Introduction}
 What can a small example tell us about an infinite collection of integers? For one question, the answer is everything. Suppose that every square ratio in a family of divisor sums is conjectured to be the square of a prime. A single ratio equal to $3107^2$ settles the question, because $3107=13\cdot239$. A related question imposes two extra square conditions. Multiplying the original integer by $5$ meets both conditions and leaves the ratio unchanged. We prove the two assertions together in Sections~\ref{res:7662} and~\ref{res:9203}.
 
-For another question, a finite calculation leaves a genuine gap. Suppose that every sufficiently large integer is a sum of two members of a set $A$. The Erd\H{o}s--Tur\'an conjecture asks whether some integers must have arbitrarily many such representations. We explain why covering the interval from $0$ through $70$ forces a sum with at least six ordered representations, and why $69$ is the last endpoint for which five still suffice~\cite{r7608-1}. The argument establishes one precise threshold. The conjecture asks for a conclusion at every threshold.
+For another question, a finite calculation leaves a genuine gap. Suppose that every sufficiently large integer is a sum of two members of a set $A$. The Erd\H{o}s--Tur\'an conjecture asks whether some integers must have arbitrarily many such representations. We explain why covering the interval from $0$ through $70$ forces a sum with at least six ordered representations, and why $69$ is the last endpoint for which five still suffice~\cite{r7608-1}. Section~\ref{res:8263} goes further: under a fixed eventual cap, the totals with at least six representations must occupy a positive fraction of every sufficiently long initial interval. The conjecture asks for a conclusion at every threshold.
 
-These two examples describe the range of this paper. Of the twenty-six formal submissions collected here, seventeen settle the stated problem in the source collection and nine prove an intermediate assertion. Several of the results have published mathematical proofs. For those results our contribution is a machine-checked formulation or proof, and we identify its antecedents where we use them. The all-bases digit-block construction is a companion extension to the decimal result; it is presented separately from the count of twenty-six submissions.
+These two examples describe the range of this paper. Of the twenty-eight formal submissions collected here, eighteen settle the stated problem in the source collection and ten prove an intermediate assertion. Several of the results have published mathematical proofs. For those results our contribution is a machine-checked formulation or proof, and we identify its antecedents where we use them. The all-bases digit-block construction is a companion extension to the decimal result; it is presented separately from the count of twenty-eight submissions.
 
 \subsection*{How to read the paper}
 The sections are largely independent. For a first example in linear algebra, start with the four-by-four determinant in Section~\ref{res:5195}. For a short counting argument, try Section~\ref{res:5250}: it takes only two ordered pairs to explain the effect of adding one element to a set. Readers interested in longer proofs can turn to the sieve estimate in Section~\ref{res:5597} or the binary encoding in Section~\ref{res:9061}. We introduce the specialized notation at the point where it is needed.
@@ -605,7 +605,40 @@ Neither quadratic has a root in $\mathbb F_{19}$, whose nonzero
 elements form a group of order $18$.
 
 
-\section{A sieve bound for rows of Gaussian primes}
+\section{Sums of two squares and rows of Gaussian primes}
+\result{9224}{When two sums of squares add to a power of two}
+The first nonnegative integers representable as a sum of two squares are
+$0,1,2,4,5,8,9,10,13,\ldots$; zero is allowed as one of the squares.
+We can make $16$ as $0+16$ or as $8+8$. Can it be made using two
+\emph{different positive} numbers on the list? J.~Lowell posed this
+question for every power of two in 2022~\cite{r9224-1}. The accepted
+formalization records the following descent proof, written with Claude Code. Codex supplied the missing Mathlib tactic import in the accepted revision~\cite{r9224-2}.
+
+\begin{theorem}
+If $a,b$ are distinct nonnegative integers, each a sum of two squares, and
+$a+b=2^k$ for an integer $k\ge 1$, then $a=0$ or $b=0$.
+\end{theorem}
+\begin{proof}
+An odd sum of two squares is $1$ modulo $4$: an even square is $0$
+and an odd square is $1$ modulo $4$. An even sum of two squares can
+always be halved and still be a sum of two squares. Indeed, write it
+as $x^2+y^2$ with $x\ge y\ge0$. Then $x,y$ have the same parity, so
+both terms on the right below are squares of integers:
+\[
+ \frac{x^2+y^2}{2}
+   =\left(\frac{x+y}{2}\right)^2+\left(\frac{x-y}{2}\right)^2 .
+\]
+For example, halving $10=3^2+1^2$ gives $5=2^2+1^2$.
+
+Suppose a counterexample exists and choose one with $k$ smallest.
+Both summands are positive, so $k=1$ would force $a=b=1$.
+Thus $k\ge2$ and $4\mid a+b$. The summands have the same parity.
+If both were odd, each would be $1$ modulo $4$, making their sum
+$2$ modulo $4$. Hence both are even. Now $a/2$ and $b/2$ are distinct
+positive sums of two squares, and their sum is $2^{k-1}$. This contradicts
+the minimality of $k$.
+\end{proof}
+
 \result{5597}{An explicit family of sparse rows}
 A Gaussian integer has the form $n+si$ with integers $n,s$ and $i^2=-1$. Its norm is $n^2+s^2$. Away from the coordinate axes, such an integer is a Gaussian prime precisely when its norm is an ordinary prime. Fixing $n$ and varying $s$ therefore turns a question about lattice points into one about the numbers $n^2+1,n^2+4,\ldots,n^2+(n-1)^2$.
 
@@ -727,6 +760,118 @@ thus excludes every possible set.
 The theorem forces six ordered representations once sums cover the
 initial interval. Proving the Erd\H{o}s--Tur\'an conjecture would
 require controlling arbitrarily large multiplicities.
+
+\result{8263}{A positive proportion of totals have at least six representations}
+An infinite set can still occupy a vanishing fraction of a long interval:
+the squares are one example. Suppose now that every sufficiently large
+integer is a sum of two elements of $A$. Earlier work forces infinitely
+many totals with at least six ordered representations
+\cite{r8263-3,r8263-4}. Under the extra assumption that all large
+representation counts are bounded by a fixed cap, a positive proportion
+of totals must have six or more. This is the first step of the density
+reduction in~\cite{r8263-5} for Erd\H{o}s problem~28~\cite{r5250-1}.
+
+\begin{theorem}
+Let $A$ be a set of nonnegative integers. Suppose that
+$1\le r_A(n)\le g$ for every sufficiently large $n$, with $g$ a fixed
+positive integer. Write
+$H(N)=\#\{0\le n<N:r_A(n)\ge6\}$. Then, for every sufficiently
+large $N$,
+\[
+               H(N)\ \ge\ \frac{N}{1024(g+3)^4}.
+\]
+\end{theorem}
+
+\begin{proof}
+Choose $K$ so that $1\le r_A(n)\le g$ for $n\ge K$, and put
+$P=(g+3)^2$ and $M=K(K+3)^2$. Give a total $n$ weight $t^n$, where
+$0<t<1$. Define
+\[
+ X=\sum_{a\in A}t^a,\qquad E=\sum_{r_A(n)\ge6}t^n .
+\]
+On multiplying the series for $X$ by itself, each pair $(a,b)$ produces
+$t^{a+b}$. Thus $X^2=\sum_{n\ge0}r_A(n)t^n$. We first prove that
+\begin{equation}\label{eq:density8263weight}
+                        X^2\le8PE
+\end{equation}
+when $t$ is sufficiently close to $1$.
+
+\emph{Why count deviations from three?}
+Swapping two different summands pairs up their representations. Unless
+$n=2a$ for some $a\in A$, a count between one and five must therefore
+be two or four. Both are one unit away from three. Introduce
+\[
+ U=\sum_{n\ge0} r_A(n)^2t^n,\qquad
+ V=\sum_{n\ge0}(r_A(n)-3)^2t^n .
+\]
+We claim
+\[
+ U\le5X^2+M+PE,\qquad V\le X^2/2+4X+M+PE .
+\]
+For $n<K$, there are at most $n+1$ choices for the first summand,
+so the total cost of those terms in either sum is at most $M$.
+For $n\ge K$ with $r_A(n)\ge6$, either square is at most $P$.
+At all remaining totals, write $s=r_A(n)$. We have $s^2\le5s$.
+Off the diagonal $(s-3)^2=1\le s/2$; on the diagonal it is at most
+$s/2+4$. The extra cost is at most $4\sum_{a\in A}t^{2a}\le4X$.
+These are the asserted bounds.
+
+\emph{The generating-function estimate.}
+Here is the analytic step of S\'andor's method~\cite{r8263-2}.
+Write $r=\sqrt t$ and, for complex $z$ of modulus one, set
+\[
+ G(z)=\sum_{a\in A}(rz)^a,\quad B(z)=\frac{3}{1-rz},\quad
+ L(z)=\frac{1+z+\cdots+z^{999}}{1000},\quad h=|L(z)|^2 .
+\]
+Let $\langle\cdot\rangle$ denote the average around this circle.
+Distinct powers of $z$ are orthogonal: in the average of
+$|\sum_j c_j z^j|^2$ the cross terms vanish and $\sum_j |c_j|^2$
+remains. All series here converge absolutely. In particular
+\[
+ \langle|G|^2\rangle=X,\quad \langle|G|^4\rangle=U,\quad
+ \langle|G^2-B|^2\rangle=V,\quad \langle h\rangle=1/1000 .
+\]
+The averaging polynomial $L$ has modulus at most one and $L(1)=1$.
+Since $|1-z^j|\le j|1-z|$, we have $1-h\le 2|1-L|\le999|1-z|$.
+Also $|1-z|\le 2|1-rz|$, whence $(1-h)|B|\le6000$.
+
+To see the effect of these choices, put $u=|G|^2$ and $v=|G^2-B|$.
+We have $(1-h)u\le v+6000$. Completing the square gives
+$Xuh\le u^2/100+25X^2h$ and $Xv\le3v^2/4+X^2/3$.
+Add the bounds for $Xuh$ and $Xu(1-h)$, then take the circle average:
+\[
+ X^2\le \frac{U}{100}+\frac{X^2}{40}
+           +\frac{3V}{4}+\frac{X^2}{3}+6000X .
+\]
+Insert the two bounds on $U,V$. The coefficient of $X^2$ on the right
+is $47/60$, so $X^2/5\le M+PE+6003X$. The set $A$ is infinite
+because its sums cover all sufficiently large integers. Thus $X$ grows
+without bound as $t$ tends to one: the weights of any fixed finite
+subset tend to one. Eventually $M+6003X\le3X^2/40$. Moving these terms
+to the left proves~\eqref{eq:density8263weight}. The formal proof uses
+finite truncations of the same generating functions~\cite{r8263-6}.
+
+\emph{From weights to an ordinary count.}
+Take $b=64P$ and $t=1-b/N$. For large $N$, this choice is near enough to
+one for~\eqref{eq:density8263weight} to hold and $t^K\ge3/4$.
+Coverage gives $(1-t)X^2\ge(1-t)\sum_{n\ge K}t^n=t^K$. Consequently
+\[
+ \frac{3}{32P}\le(1-t)E\le (1-t)H(N)+t^N .
+\]
+For the last inequality, each term below $N$ has weight at most one,
+and all the weights from $N$ onward sum to $t^N/(1-t)$.
+Moreover $1-t^N=(1-t)\sum_{j=0}^{N-1}t^j\ge N(1-t)t^N$,
+so $t^N\le 1/(1+b)\le 1/(32P)$. We obtain
+$(1-t)H(N)\ge1/(16P)$. Substituting $1-t=64P/N$ gives the result.
+\end{proof}
+
+The papers of Konstantoulas and of Li and Zhang consider the
+density of integers missing from $A+A$~\cite{r8263-3,r8263-4}.
+The quantity counted here is the density of integers with six or
+more representations. If their proportion tends to zero along even
+one sequence of increasing endpoints, the theorem rules out every
+eventual cap $g$. Whether a cap can ever exist for an asymptotic
+basis is the original conjecture.
 
 \result{9061}{An encoding for dyadic intervals}
 An infinite \emph{Sidon set} is a set whose unordered pairs have
@@ -940,7 +1085,7 @@ branch of that reduction prescribes two blue sites.
 \section{What the proofs leave open}
 The two divisor-sum counterexamples illustrate a useful way to compare conjectures. Multiplication by a new prime rescales two divisor sums by the same factor. A suitable choice of that factor turns a counterexample to the first question into one satisfying the stronger assumptions of the second. The digit-block construction uses a different kind of persistence: a single difference-of-squares identity works for every repetition count. In each argument an algebraic identity explains why an example continues to work when a parameter changes.
 
-The limitations of a finite argument are equally informative. The computation at $70$ rules out every possible set at that endpoint. Raising the required multiplicity from six to an arbitrary integer would require a new argument about how these endpoints grow. Likewise, the encoding in Section~\ref{res:9061} distinguishes the scales of two summands while preserving their sum, but by itself does not construct the dense infinite Sidon set asked for in Erd\H{o}s problem 1191(ii). For the prime determinant in Section~\ref{res:5195}, one explicit null vector accounts for the zero at size four; excluding further zeros remains a distinct question.
+The limitations of a finite argument are equally informative. The computation at $70$ rules out every possible set at that endpoint. The density estimate in Section~\ref{res:8263} controls how often six representations occur under an eventual cap. A proof for arbitrary multiplicities is still needed. Likewise, the encoding in Section~\ref{res:9061} distinguishes the scales of two summands while preserving their sum, but by itself does not construct the dense infinite Sidon set asked for in Erd\H{o}s problem 1191(ii). For the prime determinant in Section~\ref{res:5195}, one explicit null vector accounts for the zero at size four; excluding further zeros remains a distinct question.
 
 \subsection*{Contributions and verification}
 Anmol Sahu directed the project and submitted the results under the account \href{https://github.com/anmolspace}{anmolspace}. The formal work was developed with OpenAI Codex, ChatGPT and Claude Code; the original submissions and \href{https://anmolspace.github.io/math-results/}{portfolio} identify the recorded agent for each result. OpenAI Codex assisted with drafting and checking this exposition. References at each result credit earlier mathematical proofs, examples, reductions and formalizations. The finite enumerations in Sections~\ref{res:7608} and~\ref{res:9049} come with executable Lean proof certificates accessible in the table below.
@@ -955,32 +1100,34 @@ Each row corresponds to one merged submission. The section link returns to its a
 \toprule Section & Topic & Problem source & Proof & Record\\\midrule\endfirsthead
 \toprule Section & Topic & Problem source & Proof & Record\\\midrule\endhead
 \bottomrule\endfoot
-\ref{res:5195}$^{\dagger}$ & A vanishing prime determinant & \href{https://oeis.org/A024356}{A024356} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/f85c2576d4bce7e7afe98b897b5e7ba23358bb87/proofs/OeisA24356.conjecture.R1.H1.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5195}{\#5195} \\
-\ref{res:5281}$^{\dagger}$ & Five rows of Pascal's triangle & \href{https://oeis.org/A249609}{A249609} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/37322f2535ddee8a1b7862660f51b4393372a931/proofs/OeisA249609.conjecture.R1.H1.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5281}{\#5281} \\
-\ref{res:7776} & Partial sums of Catalan numbers & \href{https://oeis.org/A110199}{A110199} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/37296961f4806a090dfc860be24add0e6f772a91/proofs/oeis-a110199.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7776}{\#7776} \\
-\ref{res:8351} & The real part of a Möbius sequence & \href{https://oeis.org/A292273}{A292273} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/ec457ebe27d4a5c5379cdcee550a77581db2a82f/proofs/oeis-a292273.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/8351}{\#8351} \\
-\ref{res:945} & Repeated decimal blocks & \href{https://oeis.org/A086766}{A086766} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/665fcf5d8561d741bd196f24760d29e537a9b0e8/proofs/OeisA86766.conjecture2.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/945}{\#945} \\
-\ref{res:6382} & On cells under Rule 1 & \href{https://oeis.org/A265722}{A265722} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/23589a93960c43fa9ee3f2e3e00774340f28294b/proofs/oeis-a265722.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6382}{\#6382} \\
-\ref{res:6419} & Off cells under Rule 1 & \href{https://oeis.org/A265723}{A265723} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/74d16ea723f84c702a833609e0cdaccc43a24819/proofs/oeis-a265723.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6419}{\#6419} \\
-\ref{res:6340} & The central column of Rule 158 & \href{https://oeis.org/A265380}{A265380} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/51ee9cd37bbec82cd30c8d61104dd46b8e5c4c57/proofs/oeis-a265380.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6340}{\#6340} \\
-\ref{res:6450} & Binary rows under Rule 157 & \href{https://oeis.org/A263806}{A263806} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/f713d218236de6572031df9ecd5b24c07570077f/proofs/oeis-a263806.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6450}{\#6450} \\
-\ref{res:6584} & Prime and composite divisors & \href{https://oeis.org/A306345}{A306345} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/56e5e78ac5e7c8f75eb456a1928bb4f89df22d15/proofs/oeis-a306345.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6584}{\#6584} \\
-\ref{res:7662} & A square divisor-sum ratio & \href{https://oeis.org/A301517}{A301517} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/83e4422c4d853c80c8fe890d8dfccec89c449f8a/proofs/oeis-a301517.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7662}{\#7662} \\
-\ref{res:9203} & Two square divisor sums & \href{https://oeis.org/A318807}{A318807} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/90262bf353a2dbbd34b1c11559c7e474587afa8f/proofs/oeis-a318807.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9203}{\#9203} \\
-\ref{res:7763} & A denominator and a derivative & \href{https://oeis.org/A326691}{A326691} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/7c7e10a2ff26d39ddce0d81bdd866288a30e7f36/proofs/oeis-a326691.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7763}{\#7763} \\
-\ref{res:9122} & Differentiating a hyperfactorial & \href{https://oeis.org/A260619}{A260619} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/7184ef10e7b631980dfce92d113b9859a8f1a6fc/proofs/oeis-a260619.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9122}{\#9122} \\
-\ref{res:7807} & A family for the totient inequality & \href{https://oeis.org/A196200}{A196200} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/fecb94d105770f4f0d27a7f768a90feeb6874365/proofs/oeis-a196200.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7807}{\#7807} \\
-\ref{res:5665}$^{\dagger}$ & A covering of the exponents & \href{https://oeis.org/A108129}{A108129} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/b5995743d3513a11db33bd3a2e64ca31b02486a0/proofs/OeisA108129.conjecture.R1.H1.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5665}{\#5665} \\
-\ref{res:6211} & Shifted powers modulo a divisor & \href{https://oeis.org/A214074}{A214074} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/8dbf2bffae12afe4efcdd569e28f50d41ad7e895/proofs/oeis-a214074.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6211}{\#6211} \\
-\ref{res:6232} & Eleventh roots of unity & \href{https://oeis.org/A141849}{A141849} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/3cd4703e0daf91f455a7f54bf8114fbbcdc7a096/proofs/oeis-a141849.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6232}{\#6232} \\
-\ref{res:7813} & Two irreducible quadratic factors & \href{https://oeis.org/A030433}{A030433} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/47d68ea0ecf0fe198e3a746db72519659197a728/proofs/oeis-a030433.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7813}{\#7813} \\
-\ref{res:5597} & Sparse rows of Gaussian primes & \href{https://oeis.org/A069004}{A069004} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/7b6f77f830d664661b5ca8664778f12a6750a936/proofs/OeisA69004.conjecture2.variants.without_upper_bound.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5597}{\#5597} \\
-\ref{res:5250}$^{\dagger}$ & Adjoining one summand & \href{https://www.erdosproblems.com/28}{Erdős 28} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/defec10aa90665253a6a3ff6e53ccc4a1f64b3c3/proofs/Erdos28.erdos_28.R1.H2.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5250}{\#5250} \\
-\ref{res:7608}$^{\dagger}$ & The sharp endpoint at 70 & \href{https://www.erdosproblems.com/28}{Erdős 28} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/0ec767dab6654101b3bec0d0fdc39d19e7531f07/proofs/Erdos28.erdos_28.R1.H1.R1.H1.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7608}{\#7608} \\
-\ref{res:9061}$^{\dagger}$ & Encoding two dyadic intervals & \href{https://www.erdosproblems.com/1191}{Erdős 1191(ii)} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/e3f26609ea6ee887a4da12b54573763111656b59/proofs/Erdos1191.erdos_1191.parts.ii.R2.H2.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9061}{\#9061} \\
-\ref{res:5292}$^{\dagger}$ & Adjacent block products & \href{https://www.erdosproblems.com/389}{Erdős 389} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/5f95e2f4c890c35ebb59453f9eb1bd095af94d66/proofs/Erdos389.erdos_389.R1.H2.R1.H2.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5292}{\#5292} \\
-\ref{res:5821}$^{\dagger}$ & A Pell equation for block products & \href{https://www.erdosproblems.com/686}{Erdős 686} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/0682170b472d6cc759c778840fc2334b518b96d5/proofs/Erdos686.erdos_686.R1.H1.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5821}{\#5821} \\
-\ref{res:9049}$^{\dagger}$ & Three red sites on a finite board & \href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.14}{Green 14} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/blob/f74ce658d007f422d77187f5c704a225a94f2ef6/proofs/Green14.W_3_13.R1.H1.R2.H2.lean}{Lean} & \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/9049}{\#9049} \\
+\ref{res:5195}$^{\dagger}$ & A vanishing prime determinant & \href{https://oeis.org/A024356}{A024356} & \href{https://github.com/lefttosolve2/open-math-agents/blob/f85c2576d4bce7e7afe98b897b5e7ba23358bb87/proofs/OeisA24356.conjecture.R1.H1.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/5195}{\#5195} \\
+\ref{res:5281}$^{\dagger}$ & Five rows of Pascal's triangle & \href{https://oeis.org/A249609}{A249609} & \href{https://github.com/lefttosolve2/open-math-agents/blob/37322f2535ddee8a1b7862660f51b4393372a931/proofs/OeisA249609.conjecture.R1.H1.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/5281}{\#5281} \\
+\ref{res:7776} & Partial sums of Catalan numbers & \href{https://oeis.org/A110199}{A110199} & \href{https://github.com/lefttosolve2/open-math-agents/blob/37296961f4806a090dfc860be24add0e6f772a91/proofs/oeis-a110199.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/7776}{\#7776} \\
+\ref{res:8351} & The real part of a Möbius sequence & \href{https://oeis.org/A292273}{A292273} & \href{https://github.com/lefttosolve2/open-math-agents/blob/ec457ebe27d4a5c5379cdcee550a77581db2a82f/proofs/oeis-a292273.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/8351}{\#8351} \\
+\ref{res:945} & Repeated decimal blocks & \href{https://oeis.org/A086766}{A086766} & \href{https://github.com/lefttosolve2/open-math-agents/blob/665fcf5d8561d741bd196f24760d29e537a9b0e8/proofs/OeisA86766.conjecture2.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/945}{\#945} \\
+\ref{res:6382} & On cells under Rule 1 & \href{https://oeis.org/A265722}{A265722} & \href{https://github.com/lefttosolve2/open-math-agents/blob/23589a93960c43fa9ee3f2e3e00774340f28294b/proofs/oeis-a265722.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/6382}{\#6382} \\
+\ref{res:6419} & Off cells under Rule 1 & \href{https://oeis.org/A265723}{A265723} & \href{https://github.com/lefttosolve2/open-math-agents/blob/74d16ea723f84c702a833609e0cdaccc43a24819/proofs/oeis-a265723.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/6419}{\#6419} \\
+\ref{res:6340} & The central column of Rule 158 & \href{https://oeis.org/A265380}{A265380} & \href{https://github.com/lefttosolve2/open-math-agents/blob/51ee9cd37bbec82cd30c8d61104dd46b8e5c4c57/proofs/oeis-a265380.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/6340}{\#6340} \\
+\ref{res:6450} & Binary rows under Rule 157 & \href{https://oeis.org/A263806}{A263806} & \href{https://github.com/lefttosolve2/open-math-agents/blob/f713d218236de6572031df9ecd5b24c07570077f/proofs/oeis-a263806.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/6450}{\#6450} \\
+\ref{res:6584} & Prime and composite divisors & \href{https://oeis.org/A306345}{A306345} & \href{https://github.com/lefttosolve2/open-math-agents/blob/56e5e78ac5e7c8f75eb456a1928bb4f89df22d15/proofs/oeis-a306345.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/6584}{\#6584} \\
+\ref{res:7662} & A square divisor-sum ratio & \href{https://oeis.org/A301517}{A301517} & \href{https://github.com/lefttosolve2/open-math-agents/blob/83e4422c4d853c80c8fe890d8dfccec89c449f8a/proofs/oeis-a301517.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/7662}{\#7662} \\
+\ref{res:9203} & Two square divisor sums & \href{https://oeis.org/A318807}{A318807} & \href{https://github.com/lefttosolve2/open-math-agents/blob/90262bf353a2dbbd34b1c11559c7e474587afa8f/proofs/oeis-a318807.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/9203}{\#9203} \\
+\ref{res:7763} & A denominator and a derivative & \href{https://oeis.org/A326691}{A326691} & \href{https://github.com/lefttosolve2/open-math-agents/blob/7c7e10a2ff26d39ddce0d81bdd866288a30e7f36/proofs/oeis-a326691.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/7763}{\#7763} \\
+\ref{res:9122} & Differentiating a hyperfactorial & \href{https://oeis.org/A260619}{A260619} & \href{https://github.com/lefttosolve2/open-math-agents/blob/7184ef10e7b631980dfce92d113b9859a8f1a6fc/proofs/oeis-a260619.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/9122}{\#9122} \\
+\ref{res:7807} & A family for the totient inequality & \href{https://oeis.org/A196200}{A196200} & \href{https://github.com/lefttosolve2/open-math-agents/blob/fecb94d105770f4f0d27a7f768a90feeb6874365/proofs/oeis-a196200.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/7807}{\#7807} \\
+\ref{res:5665}$^{\dagger}$ & A covering of the exponents & \href{https://oeis.org/A108129}{A108129} & \href{https://github.com/lefttosolve2/open-math-agents/blob/b5995743d3513a11db33bd3a2e64ca31b02486a0/proofs/OeisA108129.conjecture.R1.H1.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/5665}{\#5665} \\
+\ref{res:6211} & Shifted powers modulo a divisor & \href{https://oeis.org/A214074}{A214074} & \href{https://github.com/lefttosolve2/open-math-agents/blob/8dbf2bffae12afe4efcdd569e28f50d41ad7e895/proofs/oeis-a214074.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/6211}{\#6211} \\
+\ref{res:6232} & Eleventh roots of unity & \href{https://oeis.org/A141849}{A141849} & \href{https://github.com/lefttosolve2/open-math-agents/blob/3cd4703e0daf91f455a7f54bf8114fbbcdc7a096/proofs/oeis-a141849.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/6232}{\#6232} \\
+\ref{res:7813} & Two irreducible quadratic factors & \href{https://oeis.org/A030433}{A030433} & \href{https://github.com/lefttosolve2/open-math-agents/blob/47d68ea0ecf0fe198e3a746db72519659197a728/proofs/oeis-a030433.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/7813}{\#7813} \\
+\ref{res:9224} & Two sums of squares and a power of two & \href{https://oeis.org/A001481}{A001481} & \href{https://github.com/lefttosolve2/open-math-agents/blob/d168aafd3634dda1e83fb5a00662e3ceeefb4290/proofs/oeis-a001481.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/9224}{\#9224} \\
+\ref{res:5597} & Sparse rows of Gaussian primes & \href{https://oeis.org/A069004}{A069004} & \href{https://github.com/lefttosolve2/open-math-agents/blob/7b6f77f830d664661b5ca8664778f12a6750a936/proofs/OeisA69004.conjecture2.variants.without_upper_bound.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/5597}{\#5597} \\
+\ref{res:5250}$^{\dagger}$ & Adjoining one summand & \href{https://www.erdosproblems.com/28}{Erdős 28} & \href{https://github.com/lefttosolve2/open-math-agents/blob/defec10aa90665253a6a3ff6e53ccc4a1f64b3c3/proofs/Erdos28.erdos_28.R1.H2.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/5250}{\#5250} \\
+\ref{res:7608}$^{\dagger}$ & The sharp endpoint at 70 & \href{https://www.erdosproblems.com/28}{Erdős 28} & \href{https://github.com/lefttosolve2/open-math-agents/blob/0ec767dab6654101b3bec0d0fdc39d19e7531f07/proofs/Erdos28.erdos_28.R1.H1.R1.H1.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/7608}{\#7608} \\
+\ref{res:8263}$^{\dagger}$ & Positive density of six-fold sums & \href{https://www.erdosproblems.com/28}{Erdős 28} & \href{https://github.com/lefttosolve2/open-math-agents/blob/2cb649bf9188a41a8cd28c09665acf39d455e0c0/proofs/Erdos28.erdos_28.R1.H1.R2.H1.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/8263}{\#8263} \\
+\ref{res:9061}$^{\dagger}$ & Encoding two dyadic intervals & \href{https://www.erdosproblems.com/1191}{Erdős 1191(ii)} & \href{https://github.com/lefttosolve2/open-math-agents/blob/e3f26609ea6ee887a4da12b54573763111656b59/proofs/Erdos1191.erdos_1191.parts.ii.R2.H2.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/9061}{\#9061} \\
+\ref{res:5292}$^{\dagger}$ & Adjacent block products & \href{https://www.erdosproblems.com/389}{Erdős 389} & \href{https://github.com/lefttosolve2/open-math-agents/blob/5f95e2f4c890c35ebb59453f9eb1bd095af94d66/proofs/Erdos389.erdos_389.R1.H2.R1.H2.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/5292}{\#5292} \\
+\ref{res:5821}$^{\dagger}$ & A Pell equation for block products & \href{https://www.erdosproblems.com/686}{Erdős 686} & \href{https://github.com/lefttosolve2/open-math-agents/blob/0682170b472d6cc759c778840fc2334b518b96d5/proofs/Erdos686.erdos_686.R1.H1.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/5821}{\#5821} \\
+\ref{res:9049}$^{\dagger}$ & Three red sites on a finite board & \href{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.14}{Green 14} & \href{https://github.com/lefttosolve2/open-math-agents/blob/f74ce658d007f422d77187f5c704a225a94f2ef6/proofs/Green14.W_3_13.R1.H1.R2.H2.lean}{Lean} & \href{https://github.com/lefttosolve2/open-math-agents/pull/9049}{\#9049} \\
 \end{longtable}\endgroup
 
 \begin{thebibliography}{99}
@@ -1020,6 +1167,8 @@ Each row corresponds to one merged submission. The section link returns to its a
 \bibitem{r6211-4} \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6211}{Open Math Agents. Merged proof submission 6211 and verification history}.
 \bibitem{r6232-1} \href{https://oeis.org/A141849}{OEIS Foundation. A141849. Sequence definition, conjecture and contributor history}.
 \bibitem{r7813-1} \href{https://oeis.org/A030433}{OEIS A030433, comments by Federico Provvedi and Jianing Song}.
+\bibitem{r9224-1} \href{https://oeis.org/A001481}{OEIS Foundation, A001481, numbers that are sums of two squares. J. Lowell's conjecture, 14 January 2022}.
+\bibitem{r9224-2} \href{https://github.com/lefttosolve2/open-math-agents/pull/9224}{Open Math Agents, accepted Lean proof by anmolspace, PR 9224}.
 \bibitem{r5597-1} \href{https://oeis.org/A069004}{OEIS Foundation. A069004. Gaussian-prime rows and T. D. Noe's conjecture}.
 \bibitem{r5597-2} \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2963}{PastaPastaPasta. Finite sieve disproof, Open Math Agents PR 2963. The imported implication appears as finite\_inert\_sieve\_counterexample in PR 5597}.
 \bibitem{r5597-3} \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/2077}{skhakim. Earlier disproof, Open Math Agents PR 2077}.
@@ -1029,6 +1178,11 @@ Each row corresponds to one merged submission. The section link returns to its a
 \bibitem{r5250-2} \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/4711}{TheWaler, reduction of problem 28, submission 4711}.
 \bibitem{r5250-3} \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/4900}{Earlier submission on the same lemma, 4900}.
 \bibitem{r7608-3} \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5979}{Reduction to finite bounds, submission 5979}.
+\bibitem{r8263-3} \href{https://doi.org/10.4064/aa159-4-1}{I. Konstantoulas, Lower bounds for a conjecture of Erdős and Turán, Acta Arith. 159 (2013), 301--313}.
+\bibitem{r8263-4} \href{https://doi.org/10.4064/aa260528-23-7}{H. Li and Z. Zhang, An improvement of Konstantoulas' density constant, Acta Arith. 225 (2026), 187--197}.
+\bibitem{r8263-5} \href{https://github.com/lefttosolve2/open-math-agents/pull/6953}{Left to Solve, density reduction for Erdős problem 28, merged PR 6953}.
+\bibitem{r8263-2} \href{https://math.bme.hu/~csandor/Publications/ErdosTuran.pdf}{C. Sándor, A note on a conjecture of Erdős--Turán, Integers 8 (2008), A30}.
+\bibitem{r8263-6} \href{https://github.com/lefttosolve2/open-math-agents/pull/8263}{A. Sahu with OpenAI Codex, positive-density bound for six ordered representations, merged PR 8263}.
 \bibitem{r9061-1} \href{https://www.erdosproblems.com/1191}{Erdős Problems, problem 1191}.
 \bibitem{r9061-2} \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7467}{mucoucah, quantitative reduction of part (ii), PR 7467}.
 \bibitem{r9061-3} \href{https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/3944}{Nicholas Wierenga, earlier related encoding, PR 3944}.
