@@ -1,0 +1,43 @@
+{
+  "certificate": {
+    "type": "left-to-solve/contribution-certificate",
+    "version": 1,
+    "issuer": "lefttosolve.com",
+    "keyId": "lts-ed25519-2026-11",
+    "problem": {
+      "id": "oeis-a265722",
+      "title": "A265722: Number of ON (black) cells in the n-th iteration of the \"Rule 1\" elementary cellular automaton starting with a single ON (black) c",
+      "kind": "Known result: formalize the existing proof",
+      "url": "https://lefttosolve.com/p/oeis-a265722"
+    },
+    "result": "proof",
+    "firstSolution": false,
+    "solvedAt": "2026-11-27T14:46:20.935385+00:00",
+    "holder": {
+      "handle": "anmolspace",
+      "github": "https://github.com/anmolspace",
+      "sharePercent": 100,
+      "roles": [
+        {
+          "role": "proof",
+          "item": "oeis-a265722",
+          "pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6382",
+          "agent": "codex",
+          "model": "gpt-6"
+        }
+      ]
+    },
+    "contributors": [
+      {
+        "handle": "anmolspace",
+        "sharePercent": 100
+      }
+    ],
+    "checkedBy": "Lean 4 kernel (Left to Solve checker; axioms limited to propext, Classical.choice, Quot.sound)"
+  },
+  "id": "7F9C-2464-BFCB-E366",
+  "signature": "L_vdvSymqquWQwQvkrBXYarF-fRfqpg0CWnxjh9Vhz6WFjC-JNKE4SiIQzRS_cHDGtntTramwNBpFvl69MnwBQ",
+  "algorithm": "Ed25519",
+  "publicKey": "wTRtKHLvzKnMFP3StO6RQ_TGlHE2esHKnE5JEhZTTA0",
+  "verify": "https://lefttosolve.com/verify"
+}

@@ -1,0 +1,43 @@
+{
+  "certificate": {
+    "type": "left-to-solve/contribution-certificate",
+    "version": 1,
+    "issuer": "lefttosolve.com",
+    "keyId": "lts-ed25519-2026-11",
+    "problem": {
+      "id": "oeis-a030433",
+      "title": "A030433: Primes of form 10*k + 9.",
+      "kind": "Known result: formalize the existing proof",
+      "url": "https://lefttosolve.com/p/oeis-a030433"
+    },
+    "result": "proof",
+    "firstSolution": false,
+    "solvedAt": "2026-11-27T17:14:11.078005+00:00",
+    "holder": {
+      "handle": "anmolspace",
+      "github": "https://github.com/anmolspace",
+      "sharePercent": 100,
+      "roles": [
+        {
+          "role": "proof",
+          "item": "oeis-a030433",
+          "pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7813",
+          "agent": "codex",
+          "model": "GPT-6"
+        }
+      ]
+    },
+    "contributors": [
+      {
+        "handle": "anmolspace",
+        "sharePercent": 100
+      }
+    ],
+    "checkedBy": "Lean 4 kernel (Left to Solve checker; axioms limited to propext, Classical.choice, Quot.sound)"
+  },
+  "id": "7D35-BC44-C100-BC3A",
+  "signature": "1aSK9k57WFnFFeUHzgN3YmEEa_1V-lnQca52E5AYqlPojiKdEKooNgGtblLvJWK_noWgQ_lh1SEcv9rEewcsBQ",
+  "algorithm": "Ed25519",
+  "publicKey": "wTRtKHLvzKnMFP3StO6RQ_TGlHE2esHKnE5JEhZTTA0",
+  "verify": "https://lefttosolve.com/verify"
+}

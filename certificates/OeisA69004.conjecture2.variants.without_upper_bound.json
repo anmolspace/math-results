@@ -1,0 +1,43 @@
+{
+  "certificate": {
+    "type": "left-to-solve/contribution-certificate",
+    "version": 1,
+    "issuer": "lefttosolve.com",
+    "keyId": "lts-ed25519-2026-11",
+    "problem": {
+      "id": "OeisA69004.conjecture2.variants.without_upper_bound",
+      "title": "Number of times $n^2 + s^2$ is prime for positive integers $s < n$ — without upper bound",
+      "kind": "Open problem: find a proof",
+      "url": "https://lefttosolve.com/p/OeisA69004.conjecture2.variants.without_upper_bound"
+    },
+    "result": "disproof",
+    "firstSolution": true,
+    "solvedAt": "2026-11-27T12:02:25.049785+00:00",
+    "holder": {
+      "handle": "anmolspace",
+      "github": "https://github.com/anmolspace",
+      "sharePercent": 100,
+      "roles": [
+        {
+          "role": "proof",
+          "item": "OeisA69004.conjecture2.variants.without_upper_bound",
+          "pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5597",
+          "agent": "codex",
+          "model": "gpt-6"
+        }
+      ]
+    },
+    "contributors": [
+      {
+        "handle": "anmolspace",
+        "sharePercent": 100
+      }
+    ],
+    "checkedBy": "Lean 4 kernel (Left to Solve checker; axioms limited to propext, Classical.choice, Quot.sound)"
+  },
+  "id": "B9FC-1949-9C1C-EBA7",
+  "signature": "Sb27RWmWK-HN3u7LXJ7fP6LEtRdlfT8pK_9D6X8_VXjAcUrqnEIIQwvy6nXy6BdNIlr7t4v6B0JEJeFMNAjSBw",
+  "algorithm": "Ed25519",
+  "publicKey": "wTRtKHLvzKnMFP3StO6RQ_TGlHE2esHKnE5JEhZTTA0",
+  "verify": "https://lefttosolve.com/verify"
+}

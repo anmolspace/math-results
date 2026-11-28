@@ -1,0 +1,43 @@
+{
+  "certificate": {
+    "type": "left-to-solve/contribution-certificate",
+    "version": 1,
+    "issuer": "lefttosolve.com",
+    "keyId": "lts-ed25519-2026-11",
+    "problem": {
+      "id": "oeis-a141849",
+      "title": "A141849: Primes congruent to 1 mod 11.",
+      "kind": "Known result: formalize the existing proof",
+      "url": "https://lefttosolve.com/p/oeis-a141849"
+    },
+    "result": "proof",
+    "firstSolution": false,
+    "solvedAt": "2026-11-27T13:00:40.756864+00:00",
+    "holder": {
+      "handle": "anmolspace",
+      "github": "https://github.com/anmolspace",
+      "sharePercent": 100,
+      "roles": [
+        {
+          "role": "proof",
+          "item": "oeis-a141849",
+          "pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6232",
+          "agent": "codex",
+          "model": "gpt-6"
+        }
+      ]
+    },
+    "contributors": [
+      {
+        "handle": "anmolspace",
+        "sharePercent": 100
+      }
+    ],
+    "checkedBy": "Lean 4 kernel (Left to Solve checker; axioms limited to propext, Classical.choice, Quot.sound)"
+  },
+  "id": "4D28-5A0E-EA26-019C",
+  "signature": "H2e7lFD2uCWUVvzlVJpj-fYcQjPBTv-p2WtDrzh_4fa9YllglOM2EeBumJkGec_XPxdZv5tl1MFpzqXos-F6Dg",
+  "algorithm": "Ed25519",
+  "publicKey": "wTRtKHLvzKnMFP3StO6RQ_TGlHE2esHKnE5JEhZTTA0",
+  "verify": "https://lefttosolve.com/verify"
+}

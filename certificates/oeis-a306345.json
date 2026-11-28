@@ -1,0 +1,43 @@
+{
+  "certificate": {
+    "type": "left-to-solve/contribution-certificate",
+    "version": 1,
+    "issuer": "lefttosolve.com",
+    "keyId": "lts-ed25519-2026-11",
+    "problem": {
+      "id": "oeis-a306345",
+      "title": "A306345: Absolute difference between the number of prime divisors and the number of composite divisors of n.",
+      "kind": "Known result: formalize the existing proof",
+      "url": "https://lefttosolve.com/p/oeis-a306345"
+    },
+    "result": "proof",
+    "firstSolution": false,
+    "solvedAt": "2026-11-27T14:00:17.292102+00:00",
+    "holder": {
+      "handle": "anmolspace",
+      "github": "https://github.com/anmolspace",
+      "sharePercent": 100,
+      "roles": [
+        {
+          "role": "proof",
+          "item": "oeis-a306345",
+          "pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6584",
+          "agent": "codex",
+          "model": "gpt-6"
+        }
+      ]
+    },
+    "contributors": [
+      {
+        "handle": "anmolspace",
+        "sharePercent": 100
+      }
+    ],
+    "checkedBy": "Lean 4 kernel (Left to Solve checker; axioms limited to propext, Classical.choice, Quot.sound)"
+  },
+  "id": "6026-BC5E-778C-0F36",
+  "signature": "NcR7HZWI0gYT23FB7CQiPb_GPNHMvrPZLc2Uff7Q5vEwe5SfYJ0q_VqBNMAaeGUibf38n7LTqjBSOZtYWgGiBA",
+  "algorithm": "Ed25519",
+  "publicKey": "wTRtKHLvzKnMFP3StO6RQ_TGlHE2esHKnE5JEhZTTA0",
+  "verify": "https://lefttosolve.com/verify"
+}

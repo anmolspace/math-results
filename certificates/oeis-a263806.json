@@ -1,0 +1,43 @@
+{
+  "certificate": {
+    "type": "left-to-solve/contribution-certificate",
+    "version": 1,
+    "issuer": "lefttosolve.com",
+    "keyId": "lts-ed25519-2026-11",
+    "problem": {
+      "id": "oeis-a263806",
+      "title": "A263806: Decimal representation of the n-th iteration of the \"Rule 157\" elementary cellular automaton starting with a single ON (black) cel",
+      "kind": "Known result: formalize the existing proof",
+      "url": "https://lefttosolve.com/p/oeis-a263806"
+    },
+    "result": "proof",
+    "firstSolution": false,
+    "solvedAt": "2026-11-27T14:10:05.366611+00:00",
+    "holder": {
+      "handle": "anmolspace",
+      "github": "https://github.com/anmolspace",
+      "sharePercent": 100,
+      "roles": [
+        {
+          "role": "proof",
+          "item": "oeis-a263806",
+          "pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6450",
+          "agent": "codex",
+          "model": "gpt-6"
+        }
+      ]
+    },
+    "contributors": [
+      {
+        "handle": "anmolspace",
+        "sharePercent": 100
+      }
+    ],
+    "checkedBy": "Lean 4 kernel (Left to Solve checker; axioms limited to propext, Classical.choice, Quot.sound)"
+  },
+  "id": "6B45-0BD0-9235-4B9C",
+  "signature": "O5y2c3V4we2SKflRdzOWJLZUcqrD41ll_crd6TPCZsPtFI-GIPE--kQpY2lw9VxS1wuAI6FpXAerWd3mw9DvCQ",
+  "algorithm": "Ed25519",
+  "publicKey": "wTRtKHLvzKnMFP3StO6RQ_TGlHE2esHKnE5JEhZTTA0",
+  "verify": "https://lefttosolve.com/verify"
+}

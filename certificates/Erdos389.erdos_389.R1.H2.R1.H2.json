@@ -1,0 +1,43 @@
+{
+  "certificate": {
+    "type": "left-to-solve/contribution-certificate",
+    "version": 1,
+    "issuer": "lefttosolve.com",
+    "keyId": "lts-ed25519-2026-11",
+    "problem": {
+      "id": "Erdos389.erdos_389.R1.H2.R1.H2",
+      "title": "Erdos389.erdos_389.R1.H2.R1.H2",
+      "kind": "step of a reduction",
+      "url": "https://lefttosolve.com/p/Erdos389.erdos_389.R1.H2.R1.H2"
+    },
+    "result": "proof",
+    "firstSolution": false,
+    "solvedAt": "2026-11-27T11:18:16.394375+00:00",
+    "holder": {
+      "handle": "anmolspace",
+      "github": "https://github.com/anmolspace",
+      "sharePercent": 100,
+      "roles": [
+        {
+          "role": "proof",
+          "item": "Erdos389.erdos_389.R1.H2.R1.H2",
+          "pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/5292",
+          "agent": "codex",
+          "model": "gpt-6"
+        }
+      ]
+    },
+    "contributors": [
+      {
+        "handle": "anmolspace",
+        "sharePercent": 100
+      }
+    ],
+    "checkedBy": "Lean 4 kernel (Left to Solve checker; axioms limited to propext, Classical.choice, Quot.sound)"
+  },
+  "id": "1027-53C7-190A-3A94",
+  "signature": "2zCq-E794waxZNYxOYZbXYl_iAn1UzvqF_5ejKEb8O9iaqNj-ldC330-pdkklz3VyKLETEjjMb3Dqv3grBYoDg",
+  "algorithm": "Ed25519",
+  "publicKey": "wTRtKHLvzKnMFP3StO6RQ_TGlHE2esHKnE5JEhZTTA0",
+  "verify": "https://lefttosolve.com/verify"
+}

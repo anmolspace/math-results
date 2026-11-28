@@ -1,0 +1,43 @@
+{
+  "certificate": {
+    "type": "left-to-solve/contribution-certificate",
+    "version": 1,
+    "issuer": "lefttosolve.com",
+    "keyId": "lts-ed25519-2026-11",
+    "problem": {
+      "id": "oeis-a110199",
+      "title": "A110199: a(n) = Sum_{k=0..floor(n/2)} Catalan(k).",
+      "kind": "Open problem: find a proof",
+      "url": "https://lefttosolve.com/p/oeis-a110199"
+    },
+    "result": "proof",
+    "firstSolution": true,
+    "solvedAt": "2026-11-27T17:10:25.441272+00:00",
+    "holder": {
+      "handle": "anmolspace",
+      "github": "https://github.com/anmolspace",
+      "sharePercent": 100,
+      "roles": [
+        {
+          "role": "proof",
+          "item": "oeis-a110199",
+          "pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7776",
+          "agent": "codex",
+          "model": "gpt-6"
+        }
+      ]
+    },
+    "contributors": [
+      {
+        "handle": "anmolspace",
+        "sharePercent": 100
+      }
+    ],
+    "checkedBy": "Lean 4 kernel (Left to Solve checker; axioms limited to propext, Classical.choice, Quot.sound)"
+  },
+  "id": "9F5C-9A1A-ECC5-96F5",
+  "signature": "mOzAwrnjoZgFSHO7yeFoXRBHzYWvYGfMFD0gVE_m1C4lHMXJczZtsHj4DgaewD9ve5Ng3mXw7yGdHtgldp7GBQ",
+  "algorithm": "Ed25519",
+  "publicKey": "wTRtKHLvzKnMFP3StO6RQ_TGlHE2esHKnE5JEhZTTA0",
+  "verify": "https://lefttosolve.com/verify"
+}

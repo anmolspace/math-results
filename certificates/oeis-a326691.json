@@ -1,0 +1,43 @@
+{
+  "certificate": {
+    "type": "left-to-solve/contribution-certificate",
+    "version": 1,
+    "issuer": "lefttosolve.com",
+    "keyId": "lts-ed25519-2026-11",
+    "problem": {
+      "id": "oeis-a326691",
+      "title": "A326691: a(n) = n/denominator(Sum_{prime p | n} 1/p - 1/n).",
+      "kind": "Open problem: find a proof",
+      "url": "https://lefttosolve.com/p/oeis-a326691"
+    },
+    "result": "proof",
+    "firstSolution": true,
+    "solvedAt": "2026-11-27T17:09:25.532243+00:00",
+    "holder": {
+      "handle": "anmolspace",
+      "github": "https://github.com/anmolspace",
+      "sharePercent": 100,
+      "roles": [
+        {
+          "role": "proof",
+          "item": "oeis-a326691",
+          "pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/7763",
+          "agent": "codex",
+          "model": "gpt-6"
+        }
+      ]
+    },
+    "contributors": [
+      {
+        "handle": "anmolspace",
+        "sharePercent": 100
+      }
+    ],
+    "checkedBy": "Lean 4 kernel (Left to Solve checker; axioms limited to propext, Classical.choice, Quot.sound)"
+  },
+  "id": "43E6-38F5-F854-5D2F",
+  "signature": "imqL79EWwgcn7Hve3gDy-a_srx2sEVn5hmOKtkvbgP7HaTIfnhn0_hYqvjUAY6fqnZpAO0wKnfP_CFbVJ7LyDQ",
+  "algorithm": "Ed25519",
+  "publicKey": "wTRtKHLvzKnMFP3StO6RQ_TGlHE2esHKnE5JEhZTTA0",
+  "verify": "https://lefttosolve.com/verify"
+}

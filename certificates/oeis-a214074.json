@@ -1,0 +1,43 @@
+{
+  "certificate": {
+    "type": "left-to-solve/contribution-certificate",
+    "version": 1,
+    "issuer": "lefttosolve.com",
+    "keyId": "lts-ed25519-2026-11",
+    "problem": {
+      "id": "oeis-a214074",
+      "title": "A214074: Least m>0 such that 2^n-m and 3^n-m are relatively prime.",
+      "kind": "Open problem: find a proof",
+      "url": "https://lefttosolve.com/p/oeis-a214074"
+    },
+    "result": "disproof",
+    "firstSolution": true,
+    "solvedAt": "2026-11-27T13:01:29.870986+00:00",
+    "holder": {
+      "handle": "anmolspace",
+      "github": "https://github.com/anmolspace",
+      "sharePercent": 100,
+      "roles": [
+        {
+          "role": "proof",
+          "item": "oeis-a214074",
+          "pr": "https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/6211",
+          "agent": "codex",
+          "model": "gpt-6"
+        }
+      ]
+    },
+    "contributors": [
+      {
+        "handle": "anmolspace",
+        "sharePercent": 100
+      }
+    ],
+    "checkedBy": "Lean 4 kernel (Left to Solve checker; axioms limited to propext, Classical.choice, Quot.sound)"
+  },
+  "id": "EFB1-762B-10F3-A751",
+  "signature": "uyxrbFgZW7ouuV-8_u9K4MTy7uDc7WbSLsNkRhaKJYwl_wLq0bBUQR2qqOUMQNL-gu3_vJjwp06lHdtk9f7gBg",
+  "algorithm": "Ed25519",
+  "publicKey": "wTRtKHLvzKnMFP3StO6RQ_TGlHE2esHKnE5JEhZTTA0",
+  "verify": "https://lefttosolve.com/verify"
+}
