@@ -4,6 +4,13 @@
 
 This collection contains 28 merged mathematical contributions. Left to Solve lists 7 open-problem results, 11 known results and 10 reduction steps. Each paper states what was proved, explains the proof and cites its sources. The site records earlier work and the AI agent credited on the original submission.
 
+## Quantum physics
+
+- [Two copies of the qutrit Werner–Holevo channel (PDF)](quantum-physics/werner-holevo.pdf) gives a proof of the optimizer transition predicted by Werner and Holevo in 2002.
+- [Which zeros of a periodic quantum state exchange places? (PDF)](quantum-physics/zero-paths.pdf) gives a cycle criterion and an explicit qubit test for collision-free periodic orbits.
+
+Both research drafts include [sources and reproducible proof checks](quantum-physics/).
+
 ## Collected research draft
 
 [**Twenty-eight results in number theory and discrete mathematics**](https://anmolspace.github.io/math-results/manuscript/collected-results.pdf) presents the collection as one working paper, with definitions, worked examples, theorem–proof sections, and a linked index of the formal results. [Editable LaTeX source](manuscript/collected-results.tex) · [Companion digit-block proof](manuscript/RepeatedBlockFamily.lean).
