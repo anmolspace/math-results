@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wh}{\mathcal W}
+\newcommand{\dd}{\mathrm d}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.43em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Two copies of the qutrit Werner--Holevo channel}\par
+\vspace{0.45em}
+{\large A proof of the predicted optimizer transition}\par
+\vspace{0.3em}
+Research draft by anmolspace with OpenAI Codex \quad $\cdot$ \quad 30 November 2026
+\end{center}
+
+\textbf{Abstract.} In 2002, R.~F. Werner and A.~S. Holevo predicted that the input maximizing the output Schatten $p$-norm for two copies of their qutrit channel switches from a product state to a maximally entangled state at $p_*\approx4.7823$. We prove their prediction for every finite $p>1$, including the equality cases. At $p_*$ both families attain the maximum and every partially entangled pure input falls strictly below it. The maximally entangled orbit becomes locally maximizing for $p>3$ and is a saddle at $p=3$. The proof uses a one-parameter reduction and a certified polynomial upper bound.
+
+\section{Statement and comparison with earlier work}
+Write $\wh(X)=(\Tr(X)I-X^T)/2$ on $3\times3$ matrices, and $\rho_\psi=(\wh\otimes\wh)(|\psi\rangle\langle\psi|)$. The probabilities in the Schmidt decomposition of a two-qutrit pure state are denoted $\lambda_1,\lambda_2,\lambda_3$. Set $a=1/3$, $b=4/3$ and $F_p(\lambda)=\Tr[(4\rho_\psi)^p]$. All norms below are Schatten norms.
+
+\begin{theorem}\label{th:main}
+For $1<p<\infty$, the maximum of $F_p$ equals $\max\{4,b^p+8a^p\}$. The equation $b^p+8a^p=4$ has exactly one root $p_*>1$. The complete list of maximizing pure inputs, up to local unitaries, is
+\[
+\begin{array}{c|c}
+ 1<p<p_* & \text{product} \\
+ p=p_* & \text{product and maximally entangled} \\
+ p>p_* & \text{maximally entangled}.
+\end{array}
+\]
+The maximal output norm over all states is $\tfrac14\max\{4,b^p+8a^p\}^{1/p}$. Among pure inputs the maximally entangled orbit is a strict local minimum transverse to the orbit for $1<p<3$, a saddle at $p=3$, and a strict local maximum transverse to the orbit for $p>3$.
+\end{theorem}
+
+Werner and Holevo explicitly stated that the maximizing input switches at the crossing and supported this prediction with plots over the Schmidt probabilities at $p=4,5$. They had already proved failure of multiplicativity above the crossing by comparing the two inputs \cite{wh}. Datta proved multiplicativity for $1\leq p\leq2$ in arbitrary dimensions \cite{datta}. M\"uller proved a related theorem for operator-convex trace functions on the same two-copy qutrit channel \cite{muller}. Nathanson and Ruskai identified the maximally entangled critical points \cite{nathanson}. Ruskai also credited Shor's numerical evidence for the local transition at three \cite{ruskai}. The contribution here is the upper bound for \emph{every} input across the full exponent range and the local classification including equality. This settles the Werner--Holevo case of Ruskai's broader Problem~8.
+
+\newpage
+\section{The spectrum and the local transition}
+Transpose covariance $\wh(UXU^*)=\overline U\wh(X)U^T$ reduces pure inputs to Schmidt form $|\psi\rangle=\sum_i\sqrt{\lambda_i}|ii\rangle$. Write $D=\operatorname{diag}(\lambda_i)$ and $s_i=\sqrt{\lambda_i}$. Expanding the two channel factors gives
+\[
+ 4\rho_\psi=I-D\otimes I-I\otimes D+|\psi\rangle\langle\psi|.
+\]
+On the six $|ij\rangle$, $i\ne j$, the eigenvalues are the three $\lambda_i$ each twice. On the diagonal subspace the matrix is $I-2D+ss^T$. Put $e=\sum_{i<j}\lambda_i\lambda_j$ and $q=\lambda_1\lambda_2\lambda_3$. The rank-one determinant formula gives its characteristic polynomial
+\[
+ P(z)=z(z-1)^2-4q.
+\]
+Indeed, with $d_i=z-1+2\lambda_i$, the determinant is $\prod d_i-\sum_i\lambda_i\prod_{j\ne i}d_j$. Let the three roots be $\mu_i$. At the uniform Schmidt triple they are $a,a,b$; at a product input they are $0,1,1$. Thus the candidate values are as stated. For $0<q<1/27$ the largest root lies in $(1,b)$ since $z(z-1)^2$ is strictly increasing there. All eigenvalues are in $[0,b]$.
+
+For distinct roots of a monic cubic $P(z)=P_0(z)-c$,
+\[
+ \frac{\dd}{\dd c}\sum_i f(\mu_i)=\sum_i\frac{f'(\mu_i)}{P'(\mu_i)}
+ =[\mu_1,\mu_2,\mu_3] f'.
+\]
+The last expression is the second divided difference. At coalescing positive roots it has its continuous Hermite limit. For $f(z)=z^p$ near positive roots, the sum is analytic in $c$, e.g. by integrating $f(z)P'(z)/P(z)$ over fixed enclosing contours and dividing by $2\pi i$.
+
+Set $\lambda_i=a+\delta_i$, with $\sum\delta_i=0$. Then $q=a^3-(a/2)\sum\delta_i^2+\prod\delta_i$. The derivative of $\sum\mu_i^p$ with respect to $q$ at $q=a^3$ is $4p[a,a,b]z^{p-1}$. Since $b-a=1$, the divided difference is $b^{p-1}-a^{p-1}-(p-1)a^{p-2}$. Adding the six off-diagonal eigenvalues gives
+\[
+ F_p(\lambda)-F_p(a,a,a)=\frac{p\,a^{p-2}}{9}
+ \big[15(p-1)-2(4^{p-1}-1)\big]\sum_i\delta_i^2+O(\|\delta\|^3).
+\]
+The bracket is strictly concave, vanishes at $p=1,3$, and is positive between these roots and negative beyond three. At $p=3$, Newton's identities give the exact identity
+\[
+ F_3(\lambda)=\frac83+18\delta_1\delta_2\delta_3 .
+\]
+Taking $(\delta_1,\delta_2,\delta_3)=(2t,-t,-t)$ for both signs of small $t$ proves the saddle assertion. These variations classify all nearby pure inputs by covariance. For mixed inputs the global maximum is the same by convexity. Allowing mixed perturbations turns the pure local minimum for $1<p<3$ into a saddle, since mixing the input with $I/9$ strictly decreases the norm at the maximally entangled input.
+
+\newpage
+\section{Reducing the global bound to one real variable}
+Fix $p>2$ and fix $e$. The $\lambda_i$ are the roots of $z^3-z^2+ez-q$. The derivative of $\sum\lambda_i^p$ in $q$ is $[\lambda_1,\lambda_2,\lambda_3](pz^{p-1})$, which is positive for distinct positive roots by strict convexity. The derivative of $\sum\mu_i^p$ has the same sign with an extra factor of four. Consequently $F_p=2\sum\lambda_i^p+\sum\mu_i^p$ increases with $q$ along the feasible interval. The conclusion at repeated or zero roots follows by continuity.
+
+To see the upper endpoint, slide the horizontal line of height $q$ upwards against $z^3-z^2+ez$. The two smaller roots meet at the local maximum $y=(1-\sqrt{1-3e})/3$. Starting with three nonnegative roots, they stay nonnegative until this meeting. The remaining root is $1-2y$. The coincident critical points at $e=1/3$ yield the uniform triple directly. Thus a maximizer for each $e$ has the form
+\[
+ x=(1+2t)/3,\qquad y=(1-t)/3,\qquad \lambda=(x,y,y),\quad 0\leq t\leq1.
+\]
+Here $t=0$ is the uniform triple and $t=1$ gives a product input.
+
+\section{An upper bound at the crossing}
+The function $b^p+8a^p-4$ is strictly convex in $p$, vanishes at $1$, and has opposite signs at $4$ and $5$. This proves uniqueness of $p_*>1$. Let $H$ be the degree-at-most-six polynomial interpolating $f(z)=z^{p_*}$ with values and first derivatives at $0,a,1$ and with its value at $b$. For $z\in[0,b]$,
+\[
+ f(z)\leq H(z).
+\]
+For $f_\epsilon(z)=(z+\epsilon)^{p_*}$, the seventh derivative is positive because $4<p_*<5$. The Hermite error $f_\epsilon-H_\epsilon$ has the sign of $z^2(z-a)^2(z-1)^2(z-b)$. Taking $\epsilon\downarrow0$ gives the asserted bound, including at zero.
+
+Write $H(z)=\sum_{k=2}^6 c_k z^k$ and $S(t)=\Tr H(4\rho_\psi)$ on $(x,y,y)$. For direct evaluation use
+\[
+ U_0=3,\quad U_1=U_2=2,\quad
+ U_k=2U_{k-1}-U_{k-2}+4xy^2U_{k-3}\quad(k\ge3).
+\]
+These are the power sums of the three roots of $P$. Thus $S=\sum c_k(U_k+2x^k+4y^k)$. It has degree at most six. Interpolation gives $S(0)=S(1)=4$, and $S'(0)=0$ by symmetry of the Schmidt probabilities (also directly from the recurrence). Hence
+\[
+ 4-S(t)=t^2(1-t)\,(r_0+r_1t+r_2t^2+r_3t^3).
+\]
+The next page supplies rational bounds giving $r_0+r_1t+r_2t^2+r_3t^3>497/100$ throughout the unit interval. Therefore $F_{p_*}<4$ whenever $0<t<1$. The reduction at fixed $e$ proves strictness for every other Schmidt triple apart from the two endpoint orbits.
+
+\newpage
+\section{A reproducible rational certificate}
+The following open intervals contain the critical exponent and the four coefficients:
+\[
+\begin{gathered}
+4.7823112402068<p_*<4.7823112402071,\\
+5<r_0<6,\qquad 4/5<r_1<1,\qquad
+1/10<r_2<3/10,\qquad -3/100<r_3<0.
+\end{gathered}
+\]
+All endpoints are rational. The accompanying Python program verifies these inequalities with integer and rational arithmetic. Its calculation can also be reproduced as follows.
+
+Bracket $p_*$ by evaluating $b^p+8a^p-4$ at the two displayed endpoints. Bound $u=a^{p_*}$ by its monotonicity. In the five interpolation equations for $c_2,\ldots,c_6$, the rows are the power evaluation and derivative at $a,1$ and the evaluation at $b$. The right-hand column is $(u,3pu,1,p,4-8u)^T$ at the exact crossing. Each coefficient $c_k$ and each $r_j$ therefore depends affinely on each variable separately in $(p,u)$. Their extrema over the enclosing rectangle occur at the four corners. At each corner the recurrence on the previous page gives $S=\sum s_jt^j$ and $r_i=\sum_{j=i+3}^6s_j$. Gaussian elimination and these sums take place in $\mathbb Q$.
+
+For the elementary functions the program uses
+$\log x=2\sum_{k\ge0}z^{2k+1}/(2k+1)$, $z=(x-1)/(x+1)$ for $x=3,4/3$, with tail after 64 terms at most $2z^{129}/[129(1-z^2)]$. For $\exp h$ at $h\ge0$ it sums through degree $72$ and bounds the tail by $(h^{73}/73!)/(1-h/74)$. Enclosures are rounded outwards to multiples of $2^{-96}$. Run \texttt{python3 verify\_threshold.py} with Python 3.10 or later.
+
+\section{Extending the bound to every exponent}
+For $1<p<p_*$, H\"older interpolation of the eigenvalue power sums between $F_1=4$ and $F_{p_*}\le4$ gives $F_p\le4$. Inputs strictly below the bound at $p_*$ remain strictly below it. The uniform triple has unequal positive eigenvalues, so interpolation there is strict as well.
+
+For $p>p_*$ consider an interior Schmidt triple other than the uniform triple. All nine eigenvalues $m_j$ of $4\rho_\psi$ are positive and strictly below $b$. Define
+\[
+ D(p)=b^p+8a^p-\sum_{j=1}^9m_j^p .
+\]
+In increasing order of the distinct bases, its nonzero coefficients have at most three sign changes: negative terms below $a$, the combined term at $a$, negative terms between $a$ and $b$, and the positive term at $b$. The generalized Descartes rule therefore gives at most three real zeros of $D$, counted with multiplicity. For completeness, put $v=e^p$ and divide the resulting sum of real powers by its smallest power of $v$. Differentiation removes the first term and preserves the coefficient signs of all remaining terms. Rolle's theorem gives at most one extra root before differentiation. When the first two signs agree, the normalized function and its derivative initially have the same sign, so a first positive root forces an additional, earlier derivative zero. Induction proves the sign-change bound, counting repeated roots.
+
+\newpage
+Here $D(0)=D(1)=0$, $D(p_*)>0$, and $D(p)>0$ for sufficiently large $p$ because its largest base is $b$. A zero strictly beyond $p_*$ would require either two crossings or a root of even multiplicity, contradicting the bound. A Schmidt triple on the boundary has $q=0$ and
+\[
+ F_p=2+2\big(\lambda_1^p+\lambda_2^p\big)\leq4
+\]
+after labeling the zero probability last. This also covers product inputs. Thus for $p>p_*$ only the maximally entangled pure inputs maximize the norm. At $p=1$ every output has norm one. At $p=\infty$ the largest eigenvalue of the normalized output is at most $b/4=1/3$, achieved only at the uniform triple among pure inputs, by the cubic for the largest root.
+
+For finite $p>1$ the same global equality classification holds over all density matrices. The map $\wh$ is injective since its trace determines $\Tr X$ and its output then determines $X^T$. Thus distinct pure inputs have distinct two-copy outputs. Strict convexity of the Schatten $p$-norm on norm-equal distinct outputs excludes mixed maximizers.
+
+The pure local maximum for $p>3$ also persists among mixed inputs. To see this, diagonalize a nearby input as $\sum_j w_j|v_j\rangle\langle v_j|$ with $w_1$ largest. As the input tends to a fixed maximally entangled pure state, $w_1\to1$ and the ray of $v_1$ tends to that state. Average the pure vectors $\sum_j\epsilon_j\sqrt{w_j}v_j$ over independent symmetric signs. Their projectors average to the given input, and all these vectors tend uniformly in ray distance to the same state. The pure-state local bound applies to all of them, and convexity gives the mixed-state bound. This finishes the proof of Theorem~\ref{th:main}.
+
+\paragraph{Verification and scope.}
+The file \texttt{SpectralIdentities.lean} checks four polynomial identities in Lean~4.36.0. The rational certificate checks Section~5 and moments one through six for 19 direct Kraus-matrix outputs. A separate implementation, \texttt{crosscheck\_crossover.py} (python-flint 0.8.0), uses the spectrum on $(x,y,y)$ directly. It consists of $x$ three times, $y$ four times and the two roots of $z^2-(2-x)z+4y^2$, obtained by dividing $P(z)$ by $z-x$. The script interpolates the residual cubic from four interior values in the Bernstein basis. All four coefficients exceed five by interval arithmetic, independently certifying positivity on $[0,1]$. The analytic steps are proved in the text.
+
+\begin{thebibliography}{9}
+\bibitem{wh} R.~F. Werner and A.~S. Holevo, \emph{Counterexample to an additivity conjecture for output purity of quantum channels}, J. Math. Phys. \textbf{43}, 4353--4357 (2002). \href{https://arxiv.org/abs/quant-ph/0203003}{arXiv:quant-ph/0203003}. See the Schmidt reduction and the figures at $p=4,5$.
+\bibitem{ruskai} M.~B. Ruskai, \emph{Some Open Problems in Quantum Information Theory} (2007), Section~4, Problem~8. \href{https://arxiv.org/abs/0708.1902}{arXiv:0708.1902}.
+\bibitem{datta} N. Datta, \emph{Multiplicativity of Maximal $p$-Norms in Werner--Holevo Channels for $1\leq p\leq2$}. \href{https://arxiv.org/abs/quant-ph/0410063}{arXiv:quant-ph/0410063}.
+\bibitem{muller} M.~P. M\"uller, \emph{Convex trace functions on quantum channels and the additivity conjecture}, Phys. Rev. A \textbf{79}, 052332 (2009), Theorem~10. \href{https://arxiv.org/abs/0809.4060}{arXiv:0809.4060}.
+\bibitem{nathanson} M. Nathanson and M.~B. Ruskai, \emph{Pauli diagonal channels constant on axes}, Appendix~B, remark~(d). \href{https://arxiv.org/abs/quant-ph/0611106}{arXiv:quant-ph/0611106}.
+\end{thebibliography}
+\end{document}

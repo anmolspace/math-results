@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193C49}
+\usepackage{sectsty}
+\sectionfont{\color{ink}\large}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\g}{\operatorname{gcd}}
+\newcommand{\ord}{\operatorname{ord}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Periodic quantum zero paths}
+\fancyhead[R]{\small Research note}\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 1pt}
+\newcommand{\smallheading}[1]{\smallskip\textbf{#1}\enspace}
+\begin{document}
+\thispagestyle{empty}
+{\small\color{ink} MATHEMATICAL PHYSICS \quad / \quad 30 NOVEMBER 2026}\par
+\vspace{5pt}
+{\huge\bfseries\raggedright Which zeros of a periodic quantum state\\ exchange places?\par}
+\vspace{4pt}
+{\large A criterion for Problem 1 of Muna Tabuni}\par
+{\small Prepared by anmolspace with OpenAI Codex.}\par
+\vspace{6pt}
+\textbf{Abstract.}
+After a finite quantum state completes a period, its unordered set of zeros returns, although individual zeros can exchange positions. We give a static test for which initial zeros share an orbit and a formula for the number of orbits of each length. Both use equations built from the Hamiltonian and the initial state. For a qubit it reduces to an explicit inequality in the Hamiltonian and the mean energy. For a state reconstructed from the first two coordinates of Tabuni's Eq.~(16), an interval certificate locates the reported exchange at half the printed period. This note addresses the collision-free, periodic path multiplicity defined by the paper's return relations.
+
+\section{The test}
+Write $E$ for the square complex torus, $L$ for its degree-$N$ theta line bundle, and $V=H^0(E,L)$ for the $N$-dimensional state space. A nonzero section $s$ has $N$ zeros counted with multiplicity. An admissible initial zero divisor $Z_0$ determines $s$ up to a scalar because two sections with that divisor have a nowhere-vanishing holomorphic ratio on the compact torus. The source gives an explicit theta product for reconstructing $s$~\cite{tabuni,zhang}.
+
+Fix a positive projective period $T$ of the orbit of $s$ under $e^{itH}$. Let $P_j$ be the orthogonal spectral projectors for the occupied eigenvalues $E_j$ of $H$, so $s_j=P_js\ne0$. Set $\omega=2\pi/T$ and choose the lowest occupied energy $E_*$. The integers $k_j=(E_j-E_*)/\omega$ are nonnegative because the occupied phases agree after $T$. Form the section-valued polynomial
+\[
+   S(w)=\sum_j w^{k_j}s_j,\qquad |w|=1.
+\]
+It describes the physical state up to a scalar. Test for a collision by asking whether $S(w)(p)$ and its first spatial derivative in a local frame vanish together for some $(p,w)\in E\times S^1$. At a zero, vanishing of the derivative is independent of the local frame. Assume this test finds no collision.
+
+\begin{theorem}\label{th:main}
+For $1\le m\le N$ form the following sets and integers directly from $H,Z_0,T$:
+\[
+ X_m=\{(p,u)\in E\times S^1:S(u^m)(p)=0\},\qquad B_m=b_0(X_m),
+\]
+where $b_0$ denotes the number of connected components. Initial zeros $p,q$ share a path in Tabuni's period-exchange sense exactly when $(p,1)$ and $(q,1)$ belong to the same component of $X_1$. Its multiplicity is the number of initial zeros in that component. Without labelling any component, put
+\[
+ A_d=\frac{1}{\varphi(d)}\sum_{e\mid d}\mu(d/e)B_e,\qquad
+ c_D=\sum_{j=1}^{\lfloor N/D\rfloor}\mu(j)A_{jD}.
+\]
+There is a path of multiplicity exactly $D$ if and only if $c_D>0$. In fact $c_D$ counts these paths.
+\end{theorem}
+
+\newpage
+\section{Why the test works and how to evaluate it}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+At each zero the implicit function theorem gives a unique local lift of the phase. The fiber has exactly $N$ distinct points and $E$ is compact, hence the projection $X_1\to S^1$ is an $N$-sheeted covering. Lift a positive circuit from each point over $1$. Its endpoints define a permutation $\sigma$. The points reached after successive periods are precisely the orbit of the starting point under $\sigma$. A connected component of a finite circle covering is a circle. Its number of points above $1$ is the length of its orbit. This proves the labelled criterion, including paths whose projections into $E$ happen to cross at different times.
+
+The map $u\mapsto u^m$ traverses the base $m$ times, so the return permutation of $X_m$ is $\sigma^m$. On an orbit of $\sigma$ of length $\ell$, its $m$th power acts as addition of $m$ modulo $\ell$, with $\g(m,\ell)$ orbits. Thus
+\[
+ B_m=\sum_{\ell=1}^N\g(m,\ell)c_\ell
+     =\sum_{d\mid m}\varphi(d)\sum_{d\mid\ell,\,\ell\le N} c_\ell .
+\]
+The second equality uses $\sum_{d\mid n}\varphi(d)=n$. Divisor M\"obius inversion gives $A_d=\sum_{d\mid\ell,\,\ell\le N}c_\ell$. Inverting this sum over multiples gives the displayed $c_D$, since $\sum_{j\mid k}\mu(j)$ is zero for $k>1$ and one for $k=1$.
+\end{proof}
+
+\smallheading{Finite polynomial input.}
+The test can be evaluated without knowing any zero trajectory or its return permutation. Translate the elliptic-curve origin to a point $O$ such that $L\simeq\mathcal O(NO)$. Such a point exists because multiplication by $N$ on the torus is surjective. In a smooth Weierstrass model $y^2=x^3+ax+b$, a section is represented by a linear combination of $1$, $x^i$ ($1\le 2i\le N$), and $x^iy$ ($i\ge0$, $2i+3\le N$). These functions have distinct pole orders at $O$ and there are $N$ of them. At $O$, use the regular local representative obtained by multiplying the meromorphic expression by the $N$th power of a local parameter. This counts zeros at infinity as well.
+
+Use these expressions for $s_j$, put $u=v+ih$ with $v^2+h^2=1$, and take real and imaginary parts. This gives finite real semialgebraic descriptions of $X_m$ in projective charts. For instance, complex projective points can be encoded in one real affine space as the Hermitian rank-one projectors $zz^*/(z^*z)$, with the curve and chart incidence equations transported to these coordinates. The point at infinity is retained. Real semialgebraic component algorithms compute $B_m$ or test connectivity of the specified points~\cite{basu}. For algebraic model coefficients this is an exact decision procedure. For arbitrary exact real coefficients the component criterion still holds. Its algebraic implementation requires access to their exact signs. Decimal measurements by themselves do not provide such access. Section~\ref{sec:check} instead evaluates theta functions by rigorous enclosures for specified exact inputs.
+
+\smallheading{Choice of period and collisions.}
+Replacing $T$ by $rT$ replaces $\sigma$ by $\sigma^r$, which can change every reported multiplicity. For an eigenstate with simple zeros the test gives $N$ fixed zeros for every period. At a collision the paper's labelled continuation needs an extra convention. Near a simple branch point with local equation $z^2=w-w_*$, the incoming arcs have two continuous matchings to the outgoing arcs. The smooth covering result applies on orbits avoiding the collision locus.
+
+\newpage
+\section{A geometric constraint for two energies}
+Suppose exactly two energies are occupied. Use their primitive relative period and write $S(w)=A+wB$, where $A$ and $B$ are the two orthogonal spectral components of the initial state. Cancel their common zero divisor $G$ and write
+\[
+ R=-A/B:E\longrightarrow\PP^1,\qquad
+ \Gamma=\{p\in E: |R(p)|=1\}.
+\]
+The ratio of sections is a meromorphic function. Linear independence makes it nonconstant. Under the simple-zero assumption each point of $G$ is a fixed simple zero, disjoint from $\Gamma$. A point of higher common multiplicity or a moving zero meeting $G$ would violate that assumption.
+
+\begin{proposition}\label{prop:two}
+For each component $C$ of $\Gamma$, the moving zeros on $C$ form exactly one orbit. Its length is
+\[
+             D(C)=\left|\frac{1}{2\pi i}\oint_C \frac{dR}{R}\right|.
+\]
+In particular the initial zeros in $R^{-1}(1)$ on one level-curve component share a path. The level curve and the differential in this equation depend only on the two spectral projections of the initial state.
+\end{proposition}
+\begin{proof}
+A moving zero solves $w=R(p)$. Every point above the unit circle is regular, since a critical point there would give a multiple zero. The graph $p\mapsto(p,R(p))$ identifies the moving part of $X_1$ with $\Gamma$. Each of its components covers the unit circle with the indicated absolute winding number.
+\end{proof}
+
+\smallheading{Which multiplicities can actually occur?}
+Every partition $N=d_1+\cdots+d_r$ occurs for a Hermitian Hamiltonian with only two eigenvalues when $N\ge2$. Choose distinct points $p_i$ with $\sum d_i p_i$ equal to the required Abel sum of $L$. To do so, start with any distinct points and translate them all by one $t$ solving $Nt$ equal to the difference of sums. The elliptic-curve divisor criterion gives a section $A$ with divisor $\sum_i d_i p_i$. The bundle is base-point-free for $N\ge2$ by Riemann--Roch ($h^0(L(-p))=N-1$). Evaluation at each $p_i$ is nonzero on $A^\perp$. Otherwise it would vanish on $A$ and on $A^\perp$, hence everywhere. A finite union of proper linear hyperplanes cannot exhaust $A^\perp$. Choose $B$ in this complement, nonzero at every $p_i$.
+
+Use the orthogonal projector onto $\C B$ as $H$ and start at $A+\varepsilon B$. Near $p_i$, $-A/B$ has a zero of order $d_i$ and is a $d_i$th power of a local coordinate. Choose disjoint coordinate disks there. On the compact complement the spherical distance of $-A/B$ from zero has a positive minimum. For every sufficiently small $\varepsilon>0$, the preimage of $|R|=\varepsilon$ therefore consists of one circle of degree $d_i$ in each disk. Their degrees add to $N$. All roots along the actual orbit are simple. This construction includes one $N$-cycle as well as $N$ fixed labels.
+
+\smallheading{What the source examples measure.}
+For the matrix in Eq.~(15) of~\cite{tabuni}, the upper block has eigenvalues $0,2$ and the remaining entry is $2$. Hence $e^{i\pi H}=I$. The same matrix is correctly assigned period $\pi$ after Eq.~(26) in the source. At the $2\pi$ interval printed for Eq.~(16) the permutation is a square and therefore has sign $+1$. Equation~(18) reports one transposition, which has sign $-1$. This excludes the printed pairing at that interval for every collision-free initial state. It leaves open the pairing at $\pi$, which the next calculation determines for two explicit states.
+
+\newpage
+\section{An explicit exchange inequality for a qubit}
+Use the position basis of Eq.~(5) in~\cite{tabuni}. Write
+\[
+ H=h_0 I+h_x X+h_y Y+h_z Z,\qquad
+ v=\frac{\langle s,Hs\rangle}{\langle s,s\rangle}-h_0,
+\]
+with the usual Pauli matrices. Assume the initial ray is nonstationary and its orbit avoids a double zero. Take one primitive projective period.
+
+\begin{corollary}\label{cor:qubit}
+The two zeros exchange exactly when
+\[
+ \boxed{\ (|h_x|-|h_z|)^2 < 2v^2 < (|h_x|+|h_z|)^2.\ }
+\]
+Equality at either endpoint means that the orbit encounters a double zero. Strictly outside the interval each zero returns to its initial position.
+\end{corollary}
+
+\begin{proof}
+For $N=2$ the Abel sum is zero modulo the period lattice, so the pair of zeros of a ray is $\{p,-p\}$. Conversely each pair determines a ray. Sending $p$ to the unique ray whose section vanishes at $p$ gives the degree-two map from the torus to the projective line. In a theta basis its value is the one-dimensional kernel of the evaluation row. This is a holomorphic map since the two basis sections have no common zero. Its involution is $p\mapsto-p$, with four simple branch points at the half periods. A small loop about any one branch value exchanges the two sheets.
+
+To compute the four branch rays, set $\lambda=\sqrt{4\pi}$ and write
+\[
+ A=\sum_{n\in\mathbb Z}e^{-\pi n^2/2},\qquad
+ B=\sum_{n\in\mathbb Z}(-1)^n e^{-\pi n^2/2}.
+\] The evaluation row at $0$ is $(A,B)$. Shifting by $\lambda/2$ swaps its entries. Shifting by $i\lambda/2$ reverses their relative sign up to a common scalar by theta quasi-periodicity. Thus the four evaluation rows are $(A,\pm B)$ and $(B,\pm A)$ projectively. Poisson summation gives $A=\sqrt2\sum_n e^{-2\pi n^2}$, while even-index extraction gives $A+B=2\sum_n e^{-2\pi n^2}$. Hence $B/A=\sqrt2-1$. The four kernel rays have Bloch vectors $(\pm1/\sqrt2,0,\pm1/\sqrt2)$ with independent signs.
+
+A nonstationary qubit ray traverses the circle of constant energy $h_0+v$ on the Bloch sphere once per primitive period. This follows in the eigenbasis of $H$ by holding the populations fixed and rotating the relative phase. Each branch value strictly below that circle contributes one transposition to its boundary monodromy. Indeed the boundary of the lower cap is homotopic in the punctured sphere to a product of small loops about its punctures, up to orientation and conjugacy. Both are immaterial in the two-sheet permutation group. The branch energies relative to $h_0$ are $(\pm h_x\pm h_z)/\sqrt2$. An odd number are below $v$ precisely when
+\[
+ [2v^2-(h_x+h_z)^2]\,[2v^2-(h_x-h_z)^2]<0 .
+\]
+This gives the stated strict inequalities. A branch value on the level circle is precisely a collision.
+\end{proof}
+
+With $H=2X+Z$, the two squared bounds are $1$ and $9$. The position state $|0\rangle$ has $v=1$ and its zeros exchange. The state $|{+y}\rangle=(|0\rangle+i|1\rangle)/\sqrt2$ has $v=0$ and its two zeros return individually. Both rays are nonstationary.
+
+\newpage
+\section{Certified returns for the published Hamiltonian}\label{sec:check}
+Let $\lambda=\sqrt{6\pi}$. The source gives rounded initial triples. We fix the first two displayed coordinates as exact decimals and determine the third by the Abel sum, choosing the displayed cell. In both cases the exact third zero is $3\lambda(1+i)/2-z_0-z_1$. For Eq.~(16) this gives $3.012411\ldots+2.012411\ldots i$ instead of $3+2i$. For Eq.~(17) it gives $3.012411\ldots+1.012411\ldots i$. The printed imaginary coordinate is $0.1$. Thus the second calculation concerns a specified reconstructed state. The program does not infer the author's unrounded data.
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+Input & Exact $z_0,z_1$ & Return over $\pi$ & Return over $2\pi$\\\midrule
+Eq.~(16) & $1.5+1.5i,\ 2+3i$ & $(0\;2)$, label 1 fixed & identity\\
+Eq.~(17) & $2.1+2.1i,\ 1.4+3.4i$ & identity & identity\\\bottomrule
+\end{tabular}
+\end{center}
+
+\smallheading{Construction of the state.}
+Use the basis in Eq.~(5) of~\cite{tabuni}, omitting its common constant. Let $v(z)$ be the row of three theta evaluations. The vector $c=v(z_0)\times v(z_1)$ uses the bilinear cross product. The program certifies that it is nonzero, so $v(z)c$ has the specified two zeros and the degree and sum rule force the third. Overall normalization does not affect zeros. Since $H^2=2H$, set $a=(I-H/2)c$, $b=(H/2)c$. The evolved section is $F(z,w)=A(z)+wB(z)$ with $A=v(z)a$, $B=v(z)b$, $w=e^{2it}$.
+
+\smallheading{How the certificate excludes missed exchanges.}
+For a phase arc centred at $w_0$ of angular half-width $h$, $|w-w_0|\le h$. For a proposed disk $|z-z_c|\le r$, the program uses an upper bound $M$ for $|F_{zz}|$ over the disk and arc, and checks the strict inequality
+\[
+ |F(z_c,w_0)|+h\bigl(|B(z_c)|+r|B'(z_c)|\bigr)+Mr^2/2
+             < r\,|F_z(z_c,w_0)|.
+\]
+Taylor's formula and Rouch\'e's theorem give exactly one zero, counted with multiplicity, inside the disk at every phase of that arc. At each phase we certify three disjoint disks on the torus. Smaller certified disks at the shared endpoints lie in the tubes on both sides, so their roots belong to the same continuation. The endpoint disks identify the return labels exactly.
+
+For $\alpha=\sqrt{2\pi/3}$ and $|\operatorname{Im}z|\le Y\le3$, the second derivative of each basis function is bounded by
+\[
+  2\sum_{k=1}^{16}(\alpha k)^2 e^{-\pi k^2/3+\alpha kY}+2^{-100}.
+\]
+For $k\ge17$ the exponent is at most $-k^2/2$. Including both signs, each tail term is at most $8\cdot 2^{-7k}$, whose sum is below $2^{-100}$. Multiplying the bound by $\sum_m(|a_m|+|b_m|)$ supplies $M$. All strict inequalities are checked with outward-rounded Arb balls. Floating-point Newton steps only propose disk centres.
+
+\smallheading{Reproduction.}
+Run \texttt{python verify\_theta.py} with Python and \texttt{python-flint==0.8.0}. The default is 2,048 phase arcs per input. The results agree at 3,072 and 4,096 arcs. In Lean 4.36.0 with Mathlib, \texttt{CycleCounts.lean} verifies that the gcd-weighted component counts uniquely determine the cycle counts for every $N$. \texttt{PeriodParity.lean} verifies the square-permutation obstruction. The topology, qubit inequality and analytic certificate have written proofs here.
+
+\newpage
+\section*{Additional checks, prior work and scope}
+The independent script \texttt{crosscheck\_zero\_paths.py} counts the cycles of explicit permutation powers and recovers all 683 cycle partitions through $N=15$ by inversion. For a qubit it evaluates the original theta basis at the four half periods directly. Restricted to the spectral pencil, the evaluation at each half period is $a_j+w b_j$. Its zero in the phase parameter lies inside the unit circle precisely when $|a_j|<|b_j|$. Counting these roots modulo two by the argument principle checks the exchange criterion without using the calculated branch-ray coordinates. On 816 nonstationary collision-free inputs this gives 366 individual returns and 450 exchanges, all agreeing with the inequality. Exact collisions and stationary rays were excluded from this test.
+Tabuni, Vourdas and Zhang studied examples of exchange paths in 2010~\cite{early}. Tabuni asked for a constraint on their multiplicities in Section III, Problem 1 of the 2013 paper~\cite{tabuni}. Eissa and coauthors subsequently derived differential equations for tracking zeros and analyzed special evolutions~\cite{eissa}. Tabuni's later article reconstructs a state from its zeros and illustrates exchanges~\cite{later}. The earlier work supplies the theta representation and the interpretation of multiplicity as a period-return cycle. The criterion here computes component counts of explicitly specified sets and, for two energies, winding degrees of a single meromorphic function. Its ingredients are classical. A search of the problem-specific literature and the catalog submissions identified no earlier answer giving this criterion for the stated question. Establishing priority requires independent review.
+
+The catalog groups two numbered questions under PHYS-20227. The earlier catalog audit~\cite{audit} discusses the pointwise torus map in Problem 2 and suggests specifying the cycle length for Problem 1. This note concerns Problem 1. It determines the orbits of initial zeros under period return. Aperiodic evolution and continuation conventions at collisions are separate questions.
+
+\begin{thebibliography}{9}\small
+\bibitem{tabuni} M. Tabuni, \emph{Open Problems on Zeros of Analytic Functions in Finite Quantum Systems} (2013), pp.~1290--1294, esp.\ Eqs.~(8)--(18) and Section III. \href{https://publications.waset.org/16157.pdf}{Original paper}.
+\bibitem{zhang} S. Zhang and A. Vourdas, \emph{Analytic Representation of Finite Quantum Systems}. \href{https://arxiv.org/abs/quant-ph/0504014}{arXiv:quant-ph/0504014}.
+\bibitem{basu} S. Basu, R. Pollack and M.-F. Roy, \emph{Computing the First Betti Number and Describing the Connected Components of Semi-algebraic Sets}. \href{https://arxiv.org/abs/math/0603248}{arXiv:math/0603248}.
+\bibitem{early} M. Tabuni, A. Vourdas and S. Zhang, \emph{Zeros in analytic representations of finite quantum systems on a torus}, Physica Scripta \textbf{82} (2010), 038107. \href{https://doi.org/10.1088/0031-8949/82/03/038107}{DOI}.
+\bibitem{eissa} H. Eissa, P. Evangelides, C. Lei and A. Vourdas, \emph{Paths of zeros of analytic functions describing finite quantum systems}, Physics Letters A \textbf{380} (2016), 548--553. \href{https://arxiv.org/abs/1601.06586}{arXiv:1601.06586}.
+\bibitem{later} M. Tabuni, \emph{Special Properties of the Zeros of the Analytic Representations of Finite Quantum Systems}, Journal of Progressive Research in Mathematics \textbf{18} (2021), 69--83. \href{https://scitecresearch.com/journals/index.php/jprm/article/view/2063}{Article}.
+\bibitem{audit} Unsolved Science, \emph{Catalog hygiene, source-verified specification audits}, pull request 779, PHYS-20227 entry. \href{https://github.com/Okidoki9903/unsolved-science/pull/779}{Audit record}.
+\end{thebibliography}
+\end{document}
